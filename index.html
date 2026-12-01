@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yetkazib beruvchilar narxlarini taqqoslash</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+ <aside>
+  <div class="logo"><b>▰</b> Deli<b>very</b></div>
+  <nav>
+   <button id="nList" class="on" data-i="nList">Taqqoslash</button>
+   <button id="nHist" data-i="nHist">So'rovlar</button>
+   <button id="nProf" data-i="nProf">Profil</button>
+  </nav>
+  <div class="ai">
+   <b data-i="aiT">Maslahatchi</b>
+   <p id="aiText"></p>
+   <button class="b or ai-btn" id="aiBtn" data-i="aiBtn">Sinab ko'ring ✦</button>
+  </div>
+ </aside>
+
+ <main>
+  <div class="top">
+   <input id="search" type="text" autocomplete="off">
+   <span class="sp"></span>
+   <div class="langs"><button data-l="uz">UZ</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+   <button class="pill" id="theme">🌙</button>
+   <div class="pill" id="date"></div>
+   <button class="pill bell" id="bell">🔔<span class="badge hidden" id="bBadge">0</span></button>
+   <button class="pill chip" id="chip"><span class="av" id="chipAv">?</span><span><b id="chipName">Profil</b><small id="chipRole"></small></span></button>
+  </div>
+
+  <!-- 1-qism: ro'yxat -->
+  <section id="list">
+   <h1 data-i="h1">Yetkazib beruvchilar narxlarini taqqoslash</h1>
+   <div class="grid">
+    <div class="card dark stat"><small data-i="stPend"></small><b id="stPend">0</b></div>
+    <div class="card stat"><small data-i="spend"></small><b id="stSpend">0</b></div>
+    <div class="card stat"><small data-i="stCount"></small><b id="stCount">0</b></div>
+    <div class="card stat"><small data-i="stCheap"></small><b id="stCheap">—</b></div>
+   </div>
+   <div class="card">
+    <label for="qty" class="mt-0" data-i="qtyL"></label>
+    <input id="qty" type="text" inputmode="numeric" value="1" autocomplete="off">
+    <p class="err" id="qtyErr"></p>
+   </div>
+   <div class="grid" id="cards"></div>
+   <div class="charts">
+    <div class="card"><b data-i="chart1"></b><div class="bars" id="bars"></div></div>
+    <div class="card"><b data-i="chart2"></b><div class="donut" id="donut"><div id="dTxt">0</div></div><div class="legend" id="legend"></div></div>
+   </div>
+  </section>
+
+  <!-- 2- va 3-qism: tanlangan taklif va amal formasi -->
+  <section id="detail" class="hidden">
+   <div class="card">
+    <h2 id="dTitle" class="mt-0"></h2>
+    <table id="dTable"></table>
+   </div>
+   <div class="card">
+    <label for="name" class="mt-0" data-i="nameL"></label>
+    <input id="name" type="text" autocomplete="off">
+    <p class="err" id="nameErr"></p>
+    <label for="region" data-i="regL"></label>
+    <select id="region"></select>
+    <label for="addr" data-i="addrL"></label>
+    <input id="addr" type="text" autocomplete="off">
+    <div class="actions">
+     <button class="b gr" id="back1" data-i="back"></button>
+     <button class="b or" id="confirm" data-i="confirm"></button>
+    </div>
+   </div>
+  </section>
+
+  <!-- Tasdiq -->
+  <section id="done" class="hidden">
+   <div class="card">
+    <h2 class="okh" data-i="doneT"></h2>
+    <table id="cTable"></table>
+    <div class="actions">
+     <button class="b" id="back2" data-i="back"></button>
+    </div>
+   </div>
+  </section>
+
+  <!-- So'rovlar -->
+  <section id="hist" class="hidden">
+   <div class="card">
+    <h2 class="mt-0" data-i="histT"></h2>
+    <div class="wrap"><table id="hTable"></table></div>
+    <p id="hEmpty" class="muted" data-i="hEmpty"></p>
+   </div>
+  </section>
+
+  <!-- Profil -->
+  <section id="prof" class="hidden">
+   <div class="card">
+    <h2 id="pTitle" class="mt-0"></h2>
+    <p class="muted mt-0" data-i="pNote"></p>
+    <div class="av big hidden" id="pAv"></div>
+    <label for="pName" data-i="pName"></label>
+    <input id="pName" type="text" autocomplete="off">
+    <p class="err" id="pErr"></p>
+    <label for="pShop" data-i="pShop"></label>
+    <input id="pShop" type="text" autocomplete="off">
+    <p class="msg" id="pMsg"></p>
+    <button class="b or" id="pSave"></button>
+    <button class="b gr hidden" id="pOut" data-i="pOut"></button>
+   </div>
+  </section>
+ </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
